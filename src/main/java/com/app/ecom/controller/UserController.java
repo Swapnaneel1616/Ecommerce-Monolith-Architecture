@@ -1,6 +1,6 @@
 package com.app.ecom.controller;
 
-import com.app.ecom.model.User;
+import com.app.ecom.dto.UserRequest;
 import com.app.ecom.service.UserService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -22,8 +22,8 @@ public class UserController {
     }
 
     @PostMapping
-    public ResponseEntity<?> createUsers(@RequestBody User user){
-        userService.addUser(user);
+    public ResponseEntity<?> createUsers(@RequestBody UserRequest userRequest){
+        userService.addUser(userRequest);
         return new ResponseEntity<>("User is created" , HttpStatus.OK);
     }
 
@@ -35,8 +35,8 @@ public class UserController {
     }
 
     @PutMapping("{id}")
-    public ResponseEntity<?> updateUser(@PathVariable Long id , @RequestBody User updateUser){
-        boolean updated = userService.updateUser(id , updateUser);
+    public ResponseEntity<?> updateUser(@PathVariable Long id , @RequestBody UserRequest updateUserRequest){
+        boolean updated = userService.updateUser(id , updateUserRequest);
         if(updated)
             return new ResponseEntity<>("USER UPDATED SUCCESFULLY " , HttpStatus.OK);
         return ResponseEntity.notFound().build();
